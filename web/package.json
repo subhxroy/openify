@@ -1,0 +1,20 @@
+{
+  "name": "echo-music-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Echo Music Web Application & Serverless CORS Proxy",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "proxy": "node api/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}

@@ -1,44 +1,41 @@
 <div align="center">
-  <img src="assets/Echo-new.png" alt="Echo Music Logo" width="140"/>
+  <img src="assets/Echo-new.png" alt="Openify Logo" width="140"/>
 
-  <h1>Echo Music</h1>
+  <h1>Openify</h1>
 
-  <p><strong>A modern Android music app with ad-free streaming, synced lyrics, offline playback, and an intuitive user experience.
-</strong></p>
+  <p><strong>A modern multiplatform music app with ad-free streaming, synced lyrics, offline playback, and an intuitive user experience across Android, Desktop, and Web.</strong></p>
 
-  [![GitHub Release](https://img.shields.io/github/v/release/iad1tya/Echo-Music?style=for-the-badge&color=6f42c1)](https://github.com/iad1tya/Echo-Music/releases)
-  [![GitHub Stars](https://img.shields.io/github/stars/iad1tya/Echo-Music?style=for-the-badge&color=e3b341)](https://github.com/iad1tya/Echo-Music/stargazers)
-  [![License](https://img.shields.io/github/license/iad1tya/Echo-Music?style=for-the-badge&color=28a745)](LICENSE)
-  [![Telegram](https://img.shields.io/badge/Telegram-Join-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/EchoMusicApp)
-  [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/EcfV3AxH5c)
-  [![Weblate](https://img.shields.io/weblate/progress/echo-music?server=https%3A%2F%2Fhosted.weblate.org&style=for-the-badge)](https://hosted.weblate.org/projects/echo-music/)
-  
-  <a href="https://trendshift.io/repositories/20485" target="_blank">
-    <img src="https://trendshift.io/api/badge/repositories/20485" alt="EchoMusicApp%2FEcho-Music | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/>
-  </a>
+  <p><em>Built upon the foundational codebase of <a href="https://github.com/EchoMusicApp/Echo-Music">Echo Music</a>.</em></p>
+
+  [![GitHub Release](https://img.shields.io/github/v/release/subhxroy/openify?style=for-the-badge&color=6f42c1)](https://github.com/subhxroy/openify/releases)
+  [![GitHub Stars](https://img.shields.io/github/stars/subhxroy/openify?style=for-the-badge&color=e3b341)](https://github.com/subhxroy/openify/stargazers)
+  [![License](https://img.shields.io/github/license/subhxroy/openify?style=for-the-badge&color=28a745)](LICENSE)
 
   <br>
-
-  <a href="https://echomusic.fun/download">
-    <img src="assets/download.png" alt="Download" width="180"/>
-  </a>
-  &nbsp;
-  <a href="https://echomusic.fun/obtainium">
-    <img src="assets/obtainium.png" alt="Get it on Obtainium" width="180"/>
-  </a>
 </div>
 
 ---
 
 ## Overview
 
-Echo Music delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without the ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, and environment-aware music recognition.
+Openify delivers a seamless, premium listening experience by leveraging YouTube Music's vast library — without ads. It adds powerful extras including offline downloads, real-time synchronized lyrics, multiplatform support (Android, Desktop `.exe`, and Web), and environment-aware music recognition.
+
+---
+
+## Repository Layout
+
+Echo Music is organized into platform-specific directories for clear modularity:
+
+* 📱 **[`android/`](file:///c:/Users/Subhankar%20Roy/Desktop/Echo-Music/android/)**: Main Android application source code, Jetpack Compose UI, ExoPlayer media services, and submodules (`innertube`, `lyrics`, `shazamkit`, `canvas`).
+* 💻 **[`desktop/`](file:///c:/Users/Subhankar%20Roy/Desktop/Echo-Music/desktop/)**: Desktop application configuration for Windows (`.exe`), macOS, and Linux powered by Tauri / Compose Desktop.
+* 🌐 **[`web/`](file:///c:/Users/Subhankar%20Roy/Desktop/Echo-Music/web/)**: Web frontend and serverless CORS proxy relay for browser deployments.
 
 ---
 
 ## Table of Contents
 
 - [Overview](#overview)
+- [Repository Layout](#repository-layout)
 - [Screenshots](#screenshots)
 - [Features](#features)
   - [What's New](#whats-new)
@@ -227,17 +224,18 @@ If Echo Music has been useful to you, consider supporting its development.
 
 ## Special Thanks
 
-Echo Music stands on the shoulders of several excellent open-source projects. Sincere thanks to:
+Openify stands on the shoulders of several excellent open-source projects. Special thanks to:
 
 | Project | Description |
 | :--- | :--- |
+| [Echo Music](https://github.com/EchoMusicApp/Echo-Music) | Primary foundational codebase and architecture reference |
 | [Metrolist](https://github.com/MetrolistGroup/Metrolist) & [Vivi Music](https://github.com/vivizzz007/vivi-music) | Foundational inspiration and architecture reference |
 | [ArchiveTune](https://github.com/koiverse/ArchiveTune) | Material You UI inspiration |
 | [Better Lyrics](https://better-lyrics.boidu.dev/) | Lyrics enhancement and synchronization |
 | [SimpMusic](https://github.com/maxrave-dev/SimpMusic) | Lyrics implementation reference |
 | [Music Recognizer](https://github.com/aleksey-saenko/MusicRecognizer) | Audio recognition (Echo Find) |
 | [Flow](https://github.com/a-edev/Flow) | AI queue generation engine (Echo Brain) |
-| [zemer-cipher](hhttps://github.com/ZemerTeam/zemer-cipher) | YouTube cipher deobfuscation and PoToken generation |
+| [zemer-cipher](https://github.com/ZemerTeam/zemer-cipher) | YouTube cipher deobfuscation and PoToken generation |
 
 ---
 

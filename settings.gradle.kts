@@ -16,23 +16,29 @@ dependencyResolutionManagement {
 //     id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
 // }
 
-rootProject.name = "echomusic"
-include(
-    ":app",
-    ":innertube",
-    ":paxsenixlyrics",
-    ":kugou",
-    ":betterlyrics",
-    ":lrclib",
-    ":simpmusic",
-    ":youlyplus",
-    ":shazamkit",
-    ":artistvideo",
-    ":canvas",
-    ":echomusiccanvas",
-    ":applecanvas",
-    ":unison"
+rootProject.name = "openify"
+
+val androidModules = listOf(
+    "app",
+    "innertube",
+    "paxsenixlyrics",
+    "kugou",
+    "betterlyrics",
+    "lrclib",
+    "simpmusic",
+    "youlyplus",
+    "shazamkit",
+    "artistvideo",
+    "canvas",
+    "echomusiccanvas",
+    "applecanvas",
+    "unison"
 )
+
+androidModules.forEach { moduleName ->
+    include(":$moduleName")
+    project(":$moduleName").projectDir = file("android/$moduleName")
+}
 
 
 // Use a local copy of NewPipe Extractor by uncommenting the lines below.
