@@ -80,14 +80,6 @@ fun NavGraphBuilder.navigationBuilder(
         EchoExtractorSettings(navController, scrollBehavior)
     }
 
-    composable("settings/echo_extractor") {
-        EchoExtractorSettings(navController, scrollBehavior)
-    }
-
-    composable("settings/echo_extractor") {
-        EchoExtractorSettings(navController, scrollBehavior)
-    }
-
     composable(Screens.Search.route) {
         val pureBlackEnabled by rememberPreference(PureBlackKey, defaultValue = false)
         val darkTheme by rememberEnumPreference(DarkModeKey, defaultValue = DarkMode.AUTO)
