@@ -1,10 +1,10 @@
 /**
- * Echo Music - CORS Relay Proxy
+ * Openify - CORS Relay Proxy
  * 
  * Web browsers enforce CORS restrictions when sending direct requests to YouTube InnerTube API 
  * endpoints (music.youtube.com) and Google audio stream servers (googlevideo.com).
  * 
- * This lightweight proxy relays requests from the Echo Music Web app, injecting required headers
+ * This lightweight proxy relays requests from the Openify Web app, injecting required headers
  * (User-Agent, Origin, Referer) while attaching permissive Access-Control-Allow-Origin headers.
  */
 
@@ -72,7 +72,7 @@ app.get('/api/stream', async (req, res) => {
 
 if (require.main === module) {
     app.listen(PORT, () => {
-        console.log(`Echo Music CORS Proxy listening on port ${PORT}`);
+        console.log(`Openify CORS Proxy listening on port ${PORT}`);
     });
 }
 

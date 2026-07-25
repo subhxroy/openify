@@ -1,10 +1,10 @@
-# Echo Music - Desktop Application
+# Openify - Desktop Application
 
-This directory contains the desktop application configuration and build setup for **Echo Music** on Windows (`.exe`), macOS, and Linux.
+This directory contains the desktop application configuration and build setup for **Openify** on Windows (`.exe`), macOS, and Linux.
 
 ## Architecture
 
-Echo Music Desktop uses **Tauri** (or Compose Desktop) to wrap the core Echo Music player logic into a native desktop application.
+Openify Desktop uses **Tauri** (or Compose Desktop) to wrap the core Openify player logic into a native desktop application.
 
 * **High Performance**: Native system webview with minimal memory footprint (~15–30 MB RAM).
 * **Cross-Platform**: Compiles to native executables:

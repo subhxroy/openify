@@ -1,8 +1,8 @@
 {
-  "name": "echo-music-web",
+  "name": "openify-web",
   "version": "1.0.0",
   "private": true,
-  "description": "Echo Music Web Application & Serverless CORS Proxy",
+  "description": "Openify Web Application & Serverless CORS Proxy",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

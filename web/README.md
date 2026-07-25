@@ -1,13 +1,13 @@
-# Echo Music - Web Application & CORS Proxy
+# Openify - Web Application & CORS Proxy
 
-This directory contains the web frontend and serverless CORS proxy for deploying **Echo Music** to the Web.
+This directory contains the web frontend and serverless CORS proxy for deploying **Openify** to the Web.
 
 ## Overview
 
-Deploying Echo Music to Web browsers requires a CORS proxy because browsers block direct cross-origin API calls to `music.youtube.com` and `googlevideo.com` stream URLs.
+Deploying Openify to Web browsers requires a CORS proxy because browsers block direct cross-origin API calls to `music.youtube.com` and `googlevideo.com` stream URLs.
 
 ```
-Browser (Echo Music Web App) ---> CORS Proxy Relay ---> YouTube Music / Google Video
+Browser (Openify Web App) ---> CORS Proxy Relay ---> YouTube Music / Google Video
 ```
 
 ## Structure
