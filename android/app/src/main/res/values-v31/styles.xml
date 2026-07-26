@@ -2,4 +2,5 @@
 <resources>
     <!-- Widget Theme for Android 12+ with Dynamic Colors -->
     <style name="Theme.Widget.echomusic" parent="@android:style/Theme.DeviceDefault.DayNight" />
+    <style name="Theme.Widget.openify" parent="@android:style/Theme.DeviceDefault.DayNight" />
 </resources>

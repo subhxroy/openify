@@ -790,7 +790,7 @@ private fun LosslessHubGoalCard() {
                     )
 
                     FilledTonalButton(
-                        onClick = { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://buymeacoffee.com/lossless"))) },
+                        onClick = { context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("https://support.iad1tya.cyou"))) },
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                         shape = RoundedCornerShape(24.dp)
                     ) {

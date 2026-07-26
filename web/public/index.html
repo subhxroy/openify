@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Openify Web Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0c0d14;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-hover: rgba(255, 255, 255, 0.1);
+            --accent-color: #8b5cf6;
+            --accent-glow: rgba(139, 92, 246, 0.4);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Top Header Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 32px;
+            background: rgba(12, 13, 20, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-badge {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #a855f7, #6366f1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--accent-glow);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .logo-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #c4b5fd);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 8px 18px;
+            width: 420px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 12px var(--accent-glow);
+            background: rgba(255, 255, 255, 0.09);
+        }
+
+        .search-input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-size: 15px;
+            width: 100%;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* Main Workspace Layout */
+        main {
+            flex: 1;
+            padding: 32px;
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+            padding-bottom: 120px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .track-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-6px);
+            border-color: rgba(139, 92, 246, 0.4);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .cover-img {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            object-fit: cover;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .track-title {
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 4px;
+        }
+
+        .track-artist {
+            font-size: 13px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Persistent Player Bar */
+        footer.player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 90px;
+            background: rgba(15, 16, 26, 0.92);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            z-index: 200;
+        }
+
+        .now-playing {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 280px;
+        }
+
+        .now-cover {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            object-fit: cover;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .controls-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            max-width: 540px;
+        }
+
+        .btn-controls {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .control-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.15);
+            color: var(--accent-color);
+        }
+
+        .play-btn-main {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8b5cf6, #6366f1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 0 16px var(--accent-glow);
+        }
+
+        .progress-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .time-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            min-width: 36px;
+        }
+
+        .seek-bar {
+            flex: 1;
+            accent-color: var(--accent-color);
+            cursor: pointer;
+        }
+
+        .status-msg {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-top: 40px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo-badge">O</div>
+            <div class="logo-title">Openify Web</div>
+        </div>
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search songs, artists, or albums..." value="Blinding Lights">
+            <button id="searchBtn" class="search-btn">🔍</button>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title" id="resultsHeader">Search Results</h2>
+        <div class="results-grid" id="resultsGrid">
+            <div class="status-msg">Loading initial tracks...</div>
+        </div>
+    </main>
+
+    <footer class="player-bar">
+        <div class="now-playing">
+            <img id="nowCover" class="now-cover" src="https://via.placeholder.com/56" alt="Cover">
+            <div>
+                <div id="nowTitle" class="track-title">Select a track</div>
+                <div id="nowArtist" class="track-artist">Openify Music</div>
+            </div>
+        </div>
+
+        <div class="controls-container">
+            <div class="btn-controls">
+                <button class="control-btn" id="prevBtn">⏮</button>
+                <button class="control-btn play-btn-main" id="playBtn">▶</button>
+                <button class="control-btn" id="nextBtn">⏭</button>
+            </div>
+            <div class="progress-row">
+                <span class="time-label" id="currentTime">0:00</span>
+                <input type="range" class="seek-bar" id="seekBar" value="0" min="0" max="100">
+                <span class="time-label" id="durationTime">0:00</span>
+            </div>
+        </div>
+
+        <div style="width: 280px; display: flex; justify-content: flex-end; align-items: center; gap: 10px;">
+            <span style="font-size: 14px;">🔊</span>
+            <input type="range" id="volumeBar" class="seek-bar" style="width: 100px;" value="80" min="0" max="100">
+        </div>
+    </footer>
+
+    <audio id="audioPlayer"></audio>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultsGrid = document.getElementById('resultsGrid');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const playBtn = document.getElementById('playBtn');
+        const nowCover = document.getElementById('nowCover');
+        const nowTitle = document.getElementById('nowTitle');
+        const nowArtist = document.getElementById('nowArtist');
+        const currentTime = document.getElementById('currentTime');
+        const durationTime = document.getElementById('durationTime');
+        const seekBar = document.getElementById('seekBar');
+        const volumeBar = document.getElementById('volumeBar');
+
+        let isPlaying = false;
+
+        async function searchSongs(query) {
+            resultsGrid.innerHTML = '<div class="status-msg">Searching YouTube Music...</div>';
+            try {
+                const response = await fetch('/api/innertube/youtubei/v1/search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        context: {
+                            client: {
+                                clientName: 'WEB_REMIX',
+                                clientVersion: '1.20240101.01.00'
+                            }
+                        },
+                        query: query
+                    })
+                });
+                
+                const data = await response.json();
+                renderResults(data);
+            } catch (err) {
+                console.error(err);
+                resultsGrid.innerHTML = '<div class="status-msg">Search failed. Ensure CORS proxy is running.</div>';
+            }
+        }
+
+        function renderResults(data) {
+            resultsGrid.innerHTML = '';
+            // Parse InnerTube search section items
+            const shelves = data?.contents?.tabbedSearchResultsRenderer?.tabs?.[0]?.tabRenderer?.content?.sectionListRenderer?.contents || [];
+            let itemsFound = 0;
+
+            shelves.forEach(shelf => {
+                const items = shelf?.musicShelfRenderer?.contents || shelf?.musicCardShelfRenderer?.contents || [];
+                items.forEach(item => {
+                    const renderer = item?.musicResponsiveListItemRenderer;
+                    if (!renderer) return;
+
+                    const title = renderer.flexColumns?.[0]?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[0]?.text || 'Unknown Title';
+                    const artist = renderer.flexColumns?.[1]?.musicResponsiveListItemFlexColumnRenderer?.text?.runs?.[0]?.text || 'Unknown Artist';
+                    const videoId = renderer.playlistItemData?.videoId || renderer.navigationEndpoint?.watchEndpoint?.videoId;
+                    const thumb = renderer.thumbnail?.musicThumbnailRenderer?.thumbnail?.thumbnails?.slice(-1)?.[0]?.url || 'https://via.placeholder.com/180';
+
+                    if (videoId && title) {
+                        itemsFound++;
+                        const card = document.createElement('div');
+                        card.className = 'track-card';
+                        card.innerHTML = `
+                            <img class="cover-img" src="${thumb}" alt="${title}">
+                            <div class="track-title">${title}</div>
+                            <div class="track-artist">${artist}</div>
+                        `;
+                        card.addEventListener('click', () => playTrack(videoId, title, artist, thumb));
+                        resultsGrid.appendChild(card);
+                    }
+                });
+            });
+
+            if (itemsFound === 0) {
+                resultsGrid.innerHTML = '<div class="status-msg">No playable songs found for this search query.</div>';
+            }
+        }
+
+        async function playTrack(videoId, title, artist, thumb) {
+            nowTitle.textContent = title;
+            nowArtist.textContent = artist;
+            nowCover.src = thumb;
+
+            try {
+                // Fetch player response to obtain audio stream formats
+                const response = await fetch('/api/innertube/youtubei/v1/player', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        context: {
+                            client: {
+                                clientName: 'ANDROID_VR',
+                                clientVersion: '1.43.32'
+                            }
+                        },
+                        videoId: videoId
+                    })
+                });
+
+                const data = await response.json();
+                const formats = data?.streamingData?.adaptiveFormats || [];
+                const audioFormat = formats.filter(f => f.mimeType && f.mimeType.startsWith('audio')).sort((a,b) => b.bitrate - a.bitrate)[0];
+
+                if (audioFormat && audioFormat.url) {
+                    // Route via CORS stream proxy
+                    const proxiedUrl = `/api/stream?url=${encodeURIComponent(audioFormat.url)}`;
+                    audioPlayer.src = proxiedUrl;
+                    audioPlayer.play();
+                    isPlaying = true;
+                    playBtn.textContent = '⏸';
+                } else {
+                    alert('Could not resolve direct audio stream for this video.');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Playback error occurred.');
+            }
+        }
+
+        playBtn.addEventListener('click', () => {
+            if (!audioPlayer.src) return;
+            if (isPlaying) {
+                audioPlayer.pause();
+                playBtn.textContent = '▶';
+            } else {
+                audioPlayer.play();
+                playBtn.textContent = '⏸';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        searchBtn.addEventListener('click', () => searchSongs(searchInput.value));
+        searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') searchSongs(searchInput.value); });
+
+        audioPlayer.addEventListener('timeupdate', () => {
+            if (audioPlayer.duration) {
+                const pct = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+                seekBar.value = pct;
+                currentTime.textContent = formatTime(audioPlayer.currentTime);
+                durationTime.textContent = formatTime(audioPlayer.duration);
+            }
+        });
+
+        seekBar.addEventListener('input', () => {
+            if (audioPlayer.duration) {
+                audioPlayer.currentTime = (seekBar.value / 100) * audioPlayer.duration;
+            }
+        });
+
+        volumeBar.addEventListener('input', () => {
+            audioPlayer.volume = volumeBar.value / 100;
+        });
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        // Initial search on load
+        searchSongs(searchInput.value);
+    </script>
+</body>
+</html>

@@ -143,13 +143,6 @@ highlightKey: String? = null) {
             item {
                 AboutSectionCard(title = "Support") {
                     AboutActionRow(
-                        icon = painterResource(R.drawable.coffee),
-                        title = "Buy Me a Coffee",
-                        subtitle = "buymeacoffee.com/iad1tya",
-                        onClick = { uriHandler.openUri("https://buymeacoffee.com/iad1tya") },
-                    )
-                    AboutDivider()
-                    AboutActionRow(
                         icon = painterResource(R.drawable.ic_patreon_new),
                         title = "Patreon",
                         subtitle = "patreon.com/cw/iad1tya",
@@ -170,8 +163,8 @@ highlightKey: String? = null) {
                     AboutActionRow(
                         icon = painterResource(R.drawable.github),
                         title = "GitHub",
-                        subtitle = "EchoMusicApp/Echo-Music",
-                        onClick = { uriHandler.openUri("https://github.com/EchoMusicApp/Echo-Music") },
+                        subtitle = "subhxroy/openify",
+                        onClick = { uriHandler.openUri("https://github.com/subhxroy/openify") },
                     )
                     AboutDivider()
                     AboutActionRow(
@@ -194,23 +187,23 @@ highlightKey: String? = null) {
                 AboutSectionCard(title = "Our Services") {
                     AboutActionRow(
                         icon = painterResource(R.drawable.website),
-                        title = "Echo Canvas",
-                        subtitle = "canvas.echomusic.fun",
-                        onClick = { uriHandler.openUri("https://canvas.echomusic.fun/") },
+                        title = "Openify Canvas",
+                        subtitle = "canvas.openify.app",
+                        onClick = { uriHandler.openUri("https://canvas.openify.app/") },
                     )
                     AboutDivider()
                     AboutActionRow(
                         icon = painterResource(R.drawable.website),
-                        title = "Echo Lossless",
-                        subtitle = "lossless.echomusic.fun",
-                        onClick = { uriHandler.openUri("https://lossless.echomusic.fun/") },
+                        title = "Openify Lossless",
+                        subtitle = "lossless.openify.app",
+                        onClick = { uriHandler.openUri("https://lossless.openify.app/") },
                     )
                     AboutDivider()
                     AboutActionRow(
                         icon = painterResource(R.drawable.website),
-                        title = "Echo Charts",
-                        subtitle = "charts.echomusic.fun",
-                        onClick = { uriHandler.openUri("https://charts.echomusic.fun/") },
+                        title = "Openify Charts",
+                        subtitle = "charts.openify.app",
+                        onClick = { uriHandler.openUri("https://charts.openify.app/") },
                     )
                 }
             }

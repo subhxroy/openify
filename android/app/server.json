@@ -1,5 +1,5 @@
 {
-  "name": "Echo Music Server",
-  "region": "Global - Echo Music",
+  "name": "Openify Server",
+  "region": "Global - Openify",
   "serverUrl": "wss://iad1tya-echomusic.hf.space/ws"
 }

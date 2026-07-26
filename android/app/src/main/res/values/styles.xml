@@ -12,10 +12,14 @@
         <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
+    <style name="Theme.openify" parent="Theme.echomusic" />
+
     <!-- Widget Theme with Material 3 colors fallback for API < 31 -->
     <style name="Theme.Widget.echomusic" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:colorBackground">#E6E1E5</item>
     </style>
+
+    <style name="Theme.Widget.openify" parent="Theme.Widget.echomusic" />
 
     <!-- Transparent theme for Music Recognizer Tile Service -->
     <style name="Theme.Metrolist.Transparent" parent="@android:style/Theme.Translucent.NoTitleBar">

@@ -27,6 +27,11 @@ jobs:
 
       - name: Commit to funding-data branch
         run: |
+          if [ ! -f app/src/main/assets/funding.json ]; then
+            echo "::error::app/src/main/assets/funding.json was not generated."
+            exit 1
+          fi
+
           # We check out the funding-data branch to append to it
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'

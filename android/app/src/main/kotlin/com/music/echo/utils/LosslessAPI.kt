@@ -96,7 +96,7 @@ object LosslessAPI {
         
         return track?.let {
             val resolvedUrl = it.url.replace(
-                "https://lossless.echomusic.fun/Music/",
+                "https://lossless.openify.app/Music/",
                 "https://raw.githubusercontent.com/EchoMusicApp/Lossless-Database/main/Music/"
             )
             it.copy(url = resolvedUrl)
@@ -106,7 +106,7 @@ object LosslessAPI {
     suspend fun getDonationGoal(): DonationGoal = withContext(Dispatchers.IO) {
         try {
             val request = Request.Builder()
-                .url("https://lossless.echomusic.fun/goal.json")
+                .url("https://lossless.openify.app/goal.json")
                 .get()
                 .build()
 

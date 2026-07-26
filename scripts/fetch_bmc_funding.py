@@ -12,7 +12,7 @@ TARGET_AMOUNT = 200.0
 BMC_TOKEN = os.environ.get("BMC_TOKEN")
 
 if not BMC_TOKEN:
-    print("BMC_TOKEN environment variable not set.")
+    print("::error::BMC_TOKEN environment variable is not set. Please add BMC_TOKEN to your GitHub Repository Secrets.")
     exit(1)
 
 API_URL = "https://developers.buymeacoffee.com/api/v1/supporters"
@@ -34,7 +34,7 @@ while True:
         with urllib.request.urlopen(req) as response:
             data = json.loads(response.read().decode())
     except urllib.error.URLError as e:
-        print(f"Error fetching data: {e}")
+        print(f"::error::Error fetching data from Buy Me A Coffee API: {e}")
         exit(1)
 
     supporters = data.get("data", [])
@@ -42,10 +42,19 @@ while True:
         break
 
     for supporter in supporters:
-        created_on_str = supporter.get("support_created_on") # Format: "2023-01-01 12:00:00"
+        created_on_str = supporter.get("support_created_on") # Format: "2023-01-01 12:00:00" or ISO format
+        if not created_on_str:
+            continue
         
-        # Parse datetime and assume UTC
-        created_on = datetime.datetime.strptime(created_on_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+        # Parse datetime with fallbacks
+        try:
+            created_on = datetime.datetime.strptime(created_on_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=datetime.timezone.utc)
+        except ValueError:
+            try:
+                created_on = datetime.datetime.fromisoformat(created_on_str.replace("Z", "+00:00"))
+            except ValueError:
+                print(f"Warning: Could not parse date string: {created_on_str}")
+                continue
         
         if created_on >= TARGET_DATE:
             coffees = supporter.get("support_coffees", 1)

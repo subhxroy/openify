@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.jsonObject
@@ -21,12 +22,13 @@ data class ListenTogetherServer(
 )
 
 object ListenTogetherServers {
-    private const val SERVER_JSON_URL = "https://raw.githubusercontent.com/EchoMusicApp/Echo-Music/refs/heads/main/app/server.json"
+    private const val SERVER_JSON_URL = "https://raw.githubusercontent.com/subhxroy/openify/refs/heads/main/app/server.json"
+    private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())
 
     private val _servers = MutableStateFlow(
         listOf(
             ListenTogetherServer(
-                name = "Echo Music Server",
+                name = "Openify Server",
                 url = "wss://iad1tya-echomusic.hf.space/ws",
                 location = "Global",
                 operator = "ECHO"
@@ -40,25 +42,26 @@ object ListenTogetherServers {
         get() = _servers.value
 
     init {
-        GlobalScope.launch(Dispatchers.IO) {
+        scope.launch {
             try {
                 val client = okhttp3.OkHttpClient()
                 val request = okhttp3.Request.Builder().url(SERVER_JSON_URL).build()
-                val response = client.newCall(request).execute()
-                response.body?.string()?.let { jsonString ->
-                    val jsonObject = Json.parseToJsonElement(jsonString).jsonObject
-                    val name = jsonObject["name"]?.jsonPrimitive?.content ?: "Hugging Face Sync"
-                    val url = jsonObject["serverUrl"]?.jsonPrimitive?.content ?: "wss://devilmi-vivi-music-listen-together.hf.space"
-                    val region = jsonObject["region"]?.jsonPrimitive?.content ?: "Global - VIVIDH"
-                    
-                    _servers.value = listOf(
-                        ListenTogetherServer(
-                            name = name,
-                            url = url,
-                            location = region,
-                            operator = ""
+                client.newCall(request).execute().use { response ->
+                    response.body?.string()?.let { jsonString ->
+                        val jsonObject = Json.parseToJsonElement(jsonString).jsonObject
+                        val name = jsonObject["name"]?.jsonPrimitive?.content ?: "Hugging Face Sync"
+                        val url = jsonObject["serverUrl"]?.jsonPrimitive?.content ?: "wss://devilmi-vivi-music-listen-together.hf.space"
+                        val region = jsonObject["region"]?.jsonPrimitive?.content ?: "Global - VIVIDH"
+                        
+                        _servers.value = listOf(
+                            ListenTogetherServer(
+                                name = name,
+                                url = url,
+                                location = region,
+                                operator = ""
+                            )
                         )
-                    )
+                    }
                 }
             } catch (e: Exception) {
                 // Fallback implicitly retained

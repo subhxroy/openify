@@ -330,7 +330,7 @@ highlightKey: String? = null) {
                 title = { Text("Enable Lossless Audio?") },
                 buttons = {
                     TextButton(onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://echomusic.fun/donate"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://support.iad1tya.cyou"))
                         context.startActivity(intent)
                     }) {
                         Text("Donate")
@@ -357,7 +357,7 @@ highlightKey: String? = null) {
                 title = { Text("Enable Lossless Downloads?") },
                 buttons = {
                     TextButton(onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://echomusic.fun/donate"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://support.iad1tya.cyou"))
                         context.startActivity(intent)
                     }) {
                         Text("Donate")

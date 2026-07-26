@@ -24,7 +24,7 @@ Openify delivers a seamless, premium listening experience by leveraging YouTube 
 
 ## Repository Layout
 
-Echo Music is organized into platform-specific directories for clear modularity:
+Openify is organized into platform-specific directories for clear modularity:
 
 * 📱 **[`android/`](file:///c:/Users/Subhankar%20Roy/Desktop/Echo-Music/android/)**: Main Android application source code, Jetpack Compose UI, ExoPlayer media services, and submodules (`innertube`, `lyrics`, `shazamkit`, `canvas`).
 * 💻 **[`desktop/`](file:///c:/Users/Subhankar%20Roy/Desktop/Echo-Music/desktop/)**: Desktop application configuration for Windows (`.exe`), macOS, and Linux powered by Tauri / Compose Desktop.
@@ -146,14 +146,14 @@ Echo Music is organized into platform-specific directories for clear modularity:
 
 ### Android Installation
 
-Download the latest pre-compiled APK from the [Releases Page](https://github.com/iad1tya/Echo-Music/releases/latest).
+Download the latest pre-compiled APK from the [Releases Page](https://github.com/subhxroy/openify/releases/latest).
 
 ### Building from Source
 
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/iad1tya/Echo-Music.git
-   cd Echo-Music
+   git clone https://github.com/subhxroy/openify.git
+   cd openify
    ```
 
 2. **Configure Android SDK**
@@ -167,7 +167,7 @@ Download the latest pre-compiled APK from the [Releases Page](https://github.com
    Firebase is required for analytics and crash reporting. See the instructions in [SETUP.md](SETUP.md#3-configure-firebase-optional) for adding your `google-services.json`.
 
 4. **Build the Application**
-   Echo Music has two build variants: **FOSS** (without Google Play Services / Cast) and **GMS** (with Cast support).
+   Openify has two build variants: **FOSS** (without Google Play Services / Cast) and **GMS** (with Cast support).
    
    To build the FOSS Universal Debug variant:
    ```bash
@@ -183,7 +183,7 @@ Download the latest pre-compiled APK from the [Releases Page](https://github.com
 
 ## Translations
 
-<h3>We use Weblate to translate Echo Music. <a href="https://hosted.weblate.org/projects/echo-music/">Help us bring Echo Music to more people!</a></h3>
+<h3>We use Weblate to translate Openify. <a href="https://hosted.weblate.org/projects/echo-music/">Help us bring Openify to more people!</a></h3>
 
 <a href="https://hosted.weblate.org/projects/echo-music/">
   <img src="https://hosted.weblate.org/widgets/echo-music/-/horizontal-auto.svg" alt="Translation status" />
@@ -204,10 +204,9 @@ Join the community for updates, discussions, and help.
 
 ## Support the Project
 
-If Echo Music has been useful to you, consider supporting its development.
+If Openify has been useful to you, consider supporting its development.
 
 <div align="center">
-  <a href="https://buymeacoffee.com/iad1tya" style="text-decoration:none;"><img src="assets/bmac.png" alt="Buy Me A Coffee Logo" width="140" style="margin: 0 10px;"/></a>
   <a href="https://intradeus.github.io/http-protocol-redirector/?r=upi://pay?pa=iad1tya@upi&pn=Aditya%20Yadav&am=&tn=Thank%20You" style="text-decoration:none;"><img src="assets/upi.svg" alt="UPI Logo" width="100" style="margin: 0 10px;"/></a>
   <a href="https://www.patreon.com/cw/iad1tya" style="text-decoration:none;"><img src="assets/patreon3.png" alt="Patreon Logo" width="100" style="margin: 0 10px;"/></a>
 </div>
@@ -241,7 +240,7 @@ Openify stands on the shoulders of several excellent open-source projects. Speci
 
 ## Star History
 
-[![Star History Chart](https://api.star-history.com/svg?repos=EchoMusicApp/Echo-Music&type=timeline&legend=top-left)](https://www.star-history.com/#EchoMusicApp/Echo-Music&type=timeline&legend=top-left)
+[![Star History Chart](https://api.star-history.com/svg?repos=subhxroy/openify&type=timeline&legend=top-left)](https://www.star-history.com/#subhxroy/openify&type=timeline&legend=top-left)
 
 ---
 

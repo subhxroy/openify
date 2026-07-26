@@ -4,10 +4,9 @@
   "private": true,
   "description": "Openify Web Application & Serverless CORS Proxy",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "proxy": "node api/server.js"
+    "start": "node api/proxy.js",
+    "dev": "node api/proxy.js",
+    "proxy": "node api/proxy.js"
   },
   "dependencies": {
     "cors": "^2.8.5",

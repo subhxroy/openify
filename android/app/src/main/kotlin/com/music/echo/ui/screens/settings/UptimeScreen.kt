@@ -53,13 +53,13 @@ highlightKey: String? = null) {
     val musicServices = remember {
         mutableStateListOf(
             ServiceStatus("YouTube Music", { "https://music.youtube.com" }),
-            ServiceStatus("Lossless", { "https://lossless.echomusic.fun" })
+            ServiceStatus("Lossless", { "https://lossless.openify.app" })
         )
     }
 
     val canvasServices = remember {
         mutableStateListOf(
-            ServiceStatus("Echo Canvas", { "https://canvas.echomusic.fun" }),
+            ServiceStatus("Openify Canvas", { "https://canvas.openify.app" }),
             ServiceStatus("Tidal Canvas", { "https://api.tidal.com/v1/" })
         )
     }
